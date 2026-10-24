@@ -3,7 +3,7 @@ import './App.css'
 
 
 
-const tasks = [
+const initialTasks = [
   {id: 1, title: "MC Server Build"},
   {id: 2, title: "Lightroom Alternative suchen"},
   {id: 3, title: "Afterhours Website Design"}
@@ -13,6 +13,7 @@ const tasks = [
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard')
+  const [tasks, setTasks] = useState(initialTasks)
 
   return (
     <main>
@@ -78,10 +79,15 @@ function App() {
           <h1>Tasks</h1>
           <p>Deine Aufgaben. Dein Fokus.</p>
 
-          <div className="dashboard-card">
-            <h2>04 offene Aufgaben</h2>
-            <p>Hier entsteht deine persönliche Aufgabenverwaltung.</p>
-          </div>
+          <div className="task-list">
+          <h2>{tasks.length} Aufgaben</h2>
+
+          {tasks.map((task) => (
+            <div className="dashboard-card" key={task.id}>
+              <h3>{task.title}</h3>
+            </div>
+          ))}
+        </div>
 
           <button onClick={() => setActiveView('dashboard')}>
             Zurück zum Dashboard
