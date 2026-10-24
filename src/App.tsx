@@ -3,7 +3,11 @@ import './App.css'
 
 
 
-Array
+const tasks = [
+  {id: 1, title: "MC Server Build"},
+  {id: 2, title: "Lightroom Alternative suchen"},
+  {id: 3, title: "Afterhours Website Design"}
+]
 
 
 
