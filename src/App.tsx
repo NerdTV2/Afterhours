@@ -4,16 +4,32 @@ import './App.css'
 
 
 const initialTasks = [
-  {id: 1, title: "MC Server Build"},
-  {id: 2, title: "Lightroom Alternative suchen"},
-  {id: 3, title: "Afterhours Website Design"}
+  {id: 1, title: "MC Server Build", completed: false},
+  {id: 2, title: "Lightroom Alternative suchen", completed: false},
+  {id: 3, title: "Afterhours Website Design", completed: false}
 ]
 
 
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard')
-  const [tasks, setTasks] = useState(initialTasks)
+  const [tasks, setTasks] = useState(() => {
+  const savedTasks = localStorage.getItem('tasks')
+  return savedTasks ? JSON.parse(savedTasks) : initialTasks
+})
+
+  const toggleTask = (id: number) => {
+  setTasks(tasks.map((task: { id: number; completed: any }) => {
+    if (task.id === id) {
+      return {
+        ...task,
+        completed: !task.completed
+      }
+    }
+
+    return task
+  }))
+}
 
   return (
     <main>
@@ -82,8 +98,12 @@ function App() {
           <div className="task-list">
           <h2>{tasks.length} Aufgaben</h2>
 
-          {tasks.map((task) => (
-            <div className="dashboard-card" key={task.id}>
+          {tasks.map((task: { id: number; completed: boolean; title: string }) => (
+            <div className="dashboard-card" key={task.id}
+            onClick={() => toggleTask(task.id)}
+            style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#89989782' : '#6a6a6a' }}
+            >
+
               <h3>{task.title}</h3>
             </div>
           ))}
