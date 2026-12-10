@@ -18,6 +18,10 @@ function App() {
   return savedTasks ? JSON.parse(savedTasks) : initialTasks
 })
 
+  useEffect(() => {
+  localStorage.setItem('tasks', JSON.stringify(tasks))
+}, [tasks])
+
   const toggleTask = (id: number) => {
   setTasks(tasks.map((task: { id: number; completed: any }) => {
     if (task.id === id) {
@@ -26,11 +30,6 @@ function App() {
         completed: !task.completed
       }
     }
-
-
-  useEffect(() => {
-  localStorage.setItem('tasks', JSON.stringify(tasks))
-}, [tasks])
 
 
     return task
