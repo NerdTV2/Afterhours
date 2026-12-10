@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 
@@ -26,6 +26,12 @@ function App() {
         completed: !task.completed
       }
     }
+
+
+  useEffect(() => {
+  localStorage.setItem('tasks', JSON.stringify(tasks))
+}, [tasks])
+
 
     return task
   }))
