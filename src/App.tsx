@@ -1,12 +1,17 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+type Task = {
+  id: number
+  title: string
+  completed: boolean
+}
 
-
-const initialTasks = [
+const initialTasks: Task[] = [
   {id: 1, title: "MC Server Build", completed: false},
   {id: 2, title: "Lightroom Alternative suchen", completed: false},
-  {id: 3, title: "Afterhours Website Design", completed: false}
+  {id: 3, title: "Afterhours Website Design", completed: false},
+  {id: 4, title: "Afterhours Website Build", completed: false},
 ]
 
 
@@ -106,7 +111,7 @@ function App() {
           {tasks.map((task: { id: number; completed: boolean; title: string }) => (
             <div className="dashboard-card" key={task.id}
             onClick={() => toggleTask(task.id)}
-            style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#89989782' : '#6a6a6a' }}
+            style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}
             >
 
               <h3>{task.title}</h3>
