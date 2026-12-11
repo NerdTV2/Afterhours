@@ -18,7 +18,7 @@ const initialTasks: Task[] = [
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard')
-  const [tasks, setTasks] = useState(() => {
+  const [tasks, setTasks] = useState<Task[]>(() => {
   const savedTasks = localStorage.getItem('tasks')
   return savedTasks ? JSON.parse(savedTasks) : initialTasks
 })
@@ -28,7 +28,7 @@ function App() {
 }, [tasks])
 
   const toggleTask = (id: number) => {
-  setTasks(tasks.map((task: { id: number; completed: any }) => {
+  setTasks(tasks.map((task: Task) => {
     if (task.id === id) {
       return {
         ...task,
@@ -108,7 +108,7 @@ function App() {
           <div className="task-list">
           <h2>{tasks.length} Aufgaben</h2>
 
-          {tasks.map((task: { id: number; completed: boolean; title: string }) => (
+          {tasks.map((task: Task) => (
             <div className="dashboard-card" key={task.id}
             onClick={() => toggleTask(task.id)}
             style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}
