@@ -37,9 +37,13 @@ function App() {
     }
 
 
+  
+
     return task
   }))
 }
+
+  const openTasks = tasks.filter((task: Task) => !task.completed)
 
   return (
     <main>
@@ -68,7 +72,7 @@ function App() {
                 <span className="card-icon">☑</span>
                 <h2>Tasks</h2>
               </div>
-              <h3 className="h3">04</h3>
+              <h3 className="h3">{openTasks.length}</h3>
               <p>Tasks Öffnen</p>
             </section>
 
