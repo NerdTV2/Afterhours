@@ -30,33 +30,31 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
   localStorage.setItem('tasks', JSON.stringify(tasks))
 }, [tasks])
 
-  const toggleTask = (id: number) => {
-  setTasks(tasks.map((task: Task) => {
-    if (task.id === id) {
-      return {
-        ...task,
-        completed: !task.completed
+    const toggleTask = (id: number) => {
+    setTasks(tasks.map((task: Task) => {
+      if (task.id === id) {
+        return {
+          ...task,
+          completed: !task.completed
+        }
       }
+
+      return task
+    }))
+  }
+
+  const addTask = () => {
+    if (newTaskTitle.trim() === '') return
+
+    const newTask: Task = {
+      id: Date.now(),
+      title: newTaskTitle.trim(),
+      completed: false
     }
 
-const addTask = (title: string) => {
-  const newTask: Task = {
-    id: tasks.length + 1,
-    title,
-    completed: false
+    setTasks([...tasks, newTask])
+    setNewTaskTitle('')
   }
-  setTasks([...tasks, newTask])
-}
-  
-
-    return task
-  }))
-}
-
-
-
-
-
   const openTasks = tasks.filter((task: Task) => !task.completed)
 
   return (
@@ -129,7 +127,7 @@ const addTask = (title: string) => {
               onChange={(e) => setNewTaskTitle(e.target.value)}
               placeholder="Neue Aufgabe…"
             />
-            <addTask onClick={button}>Hinzufügen</addTask>
+            <button onClick={addTask}>Hinzufügen</button>
           </div>
 
           <div className="task-list">
