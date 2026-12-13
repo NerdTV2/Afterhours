@@ -23,6 +23,9 @@ function App() {
   return savedTasks ? JSON.parse(savedTasks) : initialTasks
 })
 
+const [newTaskTitle, setNewTaskTitle] = useState('')
+
+
   useEffect(() => {
   localStorage.setItem('tasks', JSON.stringify(tasks))
 }, [tasks])
@@ -36,12 +39,23 @@ function App() {
       }
     }
 
-
+const addTask = (title: string) => {
+  const newTask: Task = {
+    id: tasks.length + 1,
+    title,
+    completed: false
+  }
+  setTasks([...tasks, newTask])
+}
   
 
     return task
   }))
 }
+
+
+
+
 
   const openTasks = tasks.filter((task: Task) => !task.completed)
 
@@ -108,6 +122,15 @@ function App() {
         <section className="tasks-view">
           <h1>Tasks</h1>
           <p>Deine Aufgaben. Dein Fokus.</p>
+
+          <div className="task-form">
+            <input
+              value={newTaskTitle}
+              onChange={(e) => setNewTaskTitle(e.target.value)}
+              placeholder="Neue Aufgabe…"
+            />
+            <addTask onClick={button}>Hinzufügen</addTask>
+          </div>
 
           <div className="task-list">
           <h2>{tasks.length} Aufgaben</h2>
