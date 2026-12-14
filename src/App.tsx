@@ -43,8 +43,17 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
     }))
   }
 
+
+  const deleteTask = (id: number) => {
+      setTasks(tasks.filter((task: Task) => task.id !== id))
+    }
+
   const addTask = () => {
     if (newTaskTitle.trim() === '') return
+
+
+    
+
 
     const newTask: Task = {
       id: Date.now(),
@@ -56,6 +65,8 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
     setNewTaskTitle('')
   }
   const openTasks = tasks.filter((task: Task) => !task.completed)
+  const doneTasks = tasks.filter((task: Task) => task.completed)
+
 
   return (
     <main>
@@ -85,6 +96,10 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
                 <h2>Tasks</h2>
               </div>
               <h3 className="h3">{openTasks.length}</h3>
+              
+     
+        
+       
               <p>Tasks Öffnen</p>
             </section>
 
@@ -131,22 +146,57 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
           </div>
 
           <div className="task-list">
-          <h2>{tasks.length} Aufgaben</h2>
+          <h2>{openTasks.length} Aufgaben</h2>
 
-          {tasks.map((task: Task) => (
+          {openTasks.map((task: Task) => (
             <div className="dashboard-card" key={task.id}
-            onClick={() => toggleTask(task.id)}
-            style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}
-            >
+              onClick={() => toggleTask(task.id)}
+              style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}>
+              
 
               <h3>{task.title}</h3>
+              <button onClick={(e) => {
+                e.stopPropagation();
+                deleteTask(task.id);
+                }}>Löschen
+              </button>
             </div>
+          
+            
           ))}
         </div>
 
-          <button onClick={() => setActiveView('dashboard')}>
-            Zurück zum Dashboard
-          </button>
+        {doneTasks.length > 0 && (
+          <div className="done-section">
+            <h3>Erledigte Aufgaben</h3>
+            {doneTasks.map((task: Task) => (
+              <div
+                className="dashboard-card"
+                key={task.id}
+                onClick={() => toggleTask(task.id)}
+                style={{
+                  textDecoration: 'line-through',
+                  backgroundColor: '#ffffff82'
+                }}
+              >
+                <h3>{task.title}</h3>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    deleteTask(task.id)
+                  }}
+                >
+                  Löschen
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <button onClick={() => setActiveView('dashboard')}>
+           Zurück zum Dashboard
+        </button>
+        
         </section>
       )}
     </main>
