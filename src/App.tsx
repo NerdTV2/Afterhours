@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-
+import TaskCard from './components/TaskCard'
 import type { Task } from './types'
 
 const initialTasks: Task[] = [
@@ -154,21 +154,8 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
           <div className="task-list">
           <h2>{openTasks.length} Aufgaben</h2>
 
-          {openTasks.map((task: Task) => (
-            <div className="dashboard-card task-item" key={task.id}
-              onClick={() => toggleTask(task.id)}
-              style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}>
-              
-
-              <h3>{task.title}</h3>
-              <button onClick={(e) => {
-                e.stopPropagation();
-                deleteTask(task.id);
-                }}>Löschen
-              </button>
-            </div>
-          
-            
+                    {openTasks.map((task: Task) => (
+            <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
           ))}
         </div>
 
@@ -178,26 +165,8 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
               <h3>Erledigte Aufgaben</h3>
               <button className="delete-finished-button" onClick={deleteDoneTasks}> Alle löschen </button>
             </div>
-            {doneTasks.map((task: Task) => (
-              <div
-                className="dashboard-card task-item"
-                key={task.id}
-                onClick={() => toggleTask(task.id)}
-                style={{
-                  textDecoration: 'line-through',
-                  backgroundColor: '#ffffff82'
-                }}
-              >
-                <h3 className="h3">{task.title}</h3>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    deleteTask(task.id)
-                  }}
-                >
-                  Löschen
-                </button>
-              </div>
+                        {doneTasks.map((task: Task) => (
+              <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
             ))}
           </div>
         )}
