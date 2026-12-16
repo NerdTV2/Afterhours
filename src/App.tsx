@@ -1,11 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-type Task = {
-  id: number
-  title: string
-  completed: boolean
-}
+import type { Task } from './types'
 
 const initialTasks: Task[] = [
   {id: 1, title: "MC Server Build", completed: false},
