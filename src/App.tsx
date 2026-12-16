@@ -138,9 +138,15 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
 
           <div className="task-form">
             <input
+
               value={newTaskTitle}
               onChange={(e) => setNewTaskTitle(e.target.value)}
               placeholder="Neue Aufgabe…"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  addTask();
+                }
+              }}
             />
             <button onClick={addTask}>Hinzufügen</button>
           </div>
@@ -149,7 +155,7 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
           <h2>{openTasks.length} Aufgaben</h2>
 
           {openTasks.map((task: Task) => (
-            <div className="dashboard-card" key={task.id}
+            <div className="dashboard-card task-item" key={task.id}
               onClick={() => toggleTask(task.id)}
               style={{ textDecoration: task.completed ? 'line-through' : 'none', backgroundColor: task.completed ? '#ffffff82' : '#6a6a6a' }}>
               
@@ -171,7 +177,7 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
             <h3>Erledigte Aufgaben</h3>
             {doneTasks.map((task: Task) => (
               <div
-                className="dashboard-card"
+                className="dashboard-card task-item"
                 key={task.id}
                 onClick={() => toggleTask(task.id)}
                 style={{
@@ -179,7 +185,7 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
                   backgroundColor: '#ffffff82'
                 }}
               >
-                <h3>{task.title}</h3>
+                <h3 className="h3">{task.title}</h3>
                 <button
                   onClick={(e) => {
                     e.stopPropagation()

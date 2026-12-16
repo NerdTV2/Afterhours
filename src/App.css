@@ -132,3 +132,104 @@ p
   text-align: left;
   font-weight: 800;
 }
+
+/* ---------- Tasks-Ansicht ---------- */
+
+.tasks-view
+{
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tasks-view h1,
+.tasks-view p,
+.task-list h2,
+.done-section h3
+{
+  margin: 0;
+}
+
+/* Gemeinsames Aussehen für Eingabefeld und Buttons */
+.task-form input,
+.task-form button,
+.tasks-view > button,
+.task-item button
+{
+  background-color: rgb(94, 94, 94);
+  color: rgb(195, 195, 195);
+  border: 1px solid rgb(81, 81, 81);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+.task-form button:hover,
+.tasks-view > button:hover,
+.task-item button:hover
+{
+  background-color: rgb(147, 147, 147);
+  color: rgb(39, 39, 39);
+  cursor: pointer;
+  transition: 200ms;
+}
+
+.tasks-view > button
+{
+  align-self: flex-start;
+}
+
+/* Formular */
+.task-form
+{
+  display: flex;
+  gap: 12px;
+}
+
+.task-form input
+{
+  flex: 1;
+  background-color: rgb(70, 70, 70);
+}
+
+.task-form input:focus
+{
+  outline: none;
+  border-color: rgb(147, 147, 147);
+}
+
+/* Listen */
+.task-list,
+.done-section
+{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item,
+.task-item:hover
+{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+  padding: 16px 24px;
+}
+
+.task-item h3
+{
+  margin: 0;
+  font-size: 20px;
+}
+
+/* Erledigter Bereich */
+.done-section
+{
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(81, 81, 81);
+  opacity: 0.7;
+}
