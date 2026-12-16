@@ -66,7 +66,11 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
   }
   const openTasks = tasks.filter((task: Task) => !task.completed)
   const doneTasks = tasks.filter((task: Task) => task.completed)
-
+  const deleteDoneTasks = () =>
+        {
+          if (!window.confirm('Wirklich löschen?')) return
+          setTasks(tasks.filter((task: Task) => !task.completed))
+        }
 
   return (
     <main>
@@ -174,7 +178,10 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
 
         {doneTasks.length > 0 && (
           <div className="done-section">
-            <h3>Erledigte Aufgaben</h3>
+            <div className="done-header">
+              <h3>Erledigte Aufgaben</h3>
+              <button className="delete-finished-button" onClick={deleteDoneTasks}> Alle löschen </button>
+            </div>
             {doneTasks.map((task: Task) => (
               <div
                 className="dashboard-card task-item"

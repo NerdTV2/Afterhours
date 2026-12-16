@@ -156,7 +156,8 @@ p
 .task-form input,
 .task-form button,
 .tasks-view > button,
-.task-item button
+.task-item button,
+.button
 {
   background-color: rgb(94, 94, 94);
   color: rgb(195, 195, 195);
@@ -232,4 +233,15 @@ p
   padding-top: 20px;
   border-top: 1px solid rgb(81, 81, 81);
   opacity: 0.7;
+}
+
+.delete-finished-button
+{
+  background-color: rgb(94, 94, 94);
+  color: rgb(195, 195, 195);
+  border: 1px solid rgb(81, 81, 81);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 16px;
+  margin-top: 10px;
 }
