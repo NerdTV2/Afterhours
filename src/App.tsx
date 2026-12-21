@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import './App.css'
 import TaskCard from './components/TaskCard'
 import type { Task } from './types'
+import DashboardView from './views/dashboardview'
 
 const initialTasks: Task[] = [
   {id: 1, title: "MC Server Build", completed: false},
@@ -71,9 +72,7 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
   return (
     <main>
       {activeView === 'dashboard' ? (
-        <>
-         
-        </>
+        <DashboardView openTaskCount={openTasks.length} onOpenTasks={() => setActiveView('tasks')} />
       ) : (
         <section className="tasks-view">
           <h1>Tasks</h1>
