@@ -246,3 +246,53 @@ p
   font-size: 16px;
   margin-top: 10px;
 }
+
+@media (max-width: 1024px)
+{
+  .dashboard-grid .dashboard-card,
+  .dashboard-grid .dashboard-card:hover
+  {
+    min-width: 0;
+    padding: 30px 32px;
+  }
+
+  .linie
+  {
+    width: 100%;
+    max-width: 600px;
+    margin: 0;
+  }
+}
+
+
+@media (max-width: 600px)
+{
+  .dashboard-card,
+  .dashboard-card:hover
+  {
+    padding: 20px 24px;
+    
+  }
+  
+  .dashboard-grid
+  {
+    grid-template-columns: 1fr;
+  }
+  h1
+  {
+    font-size: 34px;
+    letter-spacing: 2px;
+  }
+  main > img
+  {
+    width: 150px;
+    height: auto;
+  }
+  main
+  {
+    padding: 16px;
+  }
+
+
+
+}
