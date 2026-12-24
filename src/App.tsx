@@ -1,32 +1,29 @@
 import { useState, useEffect } from 'react'
 import './App.css'
-import TaskCard from './components/TaskCard'
 import type { Task } from './types'
+import DashboardView from './views/dashboardview'
+import TasksView from './views/taskview'
 
 const initialTasks: Task[] = [
-  {id: 1, title: "MC Server Build", completed: false},
-  {id: 2, title: "Lightroom Alternative suchen", completed: false},
-  {id: 3, title: "Afterhours Website Design", completed: false},
-  {id: 4, title: "Afterhours Website Build", completed: false},
+  { id: 1, title: 'MC Server Build', completed: false },
+  { id: 2, title: 'Lightroom Alternative suchen', completed: false },
+  { id: 3, title: 'Afterhours Website Design', completed: false },
+  { id: 4, title: 'Afterhours Website Build', completed: false }
 ]
-
-
 
 function App() {
   const [activeView, setActiveView] = useState('dashboard')
+
   const [tasks, setTasks] = useState<Task[]>(() => {
-  const savedTasks = localStorage.getItem('tasks')
-  return savedTasks ? JSON.parse(savedTasks) : initialTasks
-})
-
-const [newTaskTitle, setNewTaskTitle] = useState('')
-
+    const savedTasks = localStorage.getItem('tasks')
+    return savedTasks ? JSON.parse(savedTasks) : initialTasks
+  })
 
   useEffect(() => {
-  localStorage.setItem('tasks', JSON.stringify(tasks))
-}, [tasks])
+    localStorage.setItem('tasks', JSON.stringify(tasks))
+  }, [tasks])
 
-    const toggleTask = (id: number) => {
+  const toggleTask = (id: number) => {
     setTasks(tasks.map((task: Task) => {
       if (task.id === id) {
         return {
@@ -39,143 +36,47 @@ const [newTaskTitle, setNewTaskTitle] = useState('')
     }))
   }
 
-
   const deleteTask = (id: number) => {
-      setTasks(tasks.filter((task: Task) => task.id !== id))
-    }
+    setTasks(tasks.filter((task: Task) => task.id !== id))
+  }
 
-  const addTask = () => {
-    if (newTaskTitle.trim() === '') return
-
-
-    
-
+  const addTask = (title: string) => {
+    if (title.trim() === '') return
 
     const newTask: Task = {
       id: Date.now(),
-      title: newTaskTitle.trim(),
+      title: title.trim(),
       completed: false
     }
 
     setTasks([...tasks, newTask])
-    setNewTaskTitle('')
   }
+
   const openTasks = tasks.filter((task: Task) => !task.completed)
   const doneTasks = tasks.filter((task: Task) => task.completed)
-  const deleteDoneTasks = () =>
-        {
-          if (!window.confirm('Wirklich löschen?')) return
-          setTasks(tasks.filter((task: Task) => !task.completed))
-        }
+
+  const deleteDoneTasks = () => {
+    if (!window.confirm('Wirklich löschen?')) return
+    setTasks(tasks.filter((task: Task) => !task.completed))
+  }
 
   return (
     <main>
       {activeView === 'dashboard' ? (
-        <>
-          <img
-            src="/favicon.svg"
-            alt="Afterhours Logo"
-            width={250}
-            height={250}
-          />
-
-          <header className="header">
-            <h1>AFTERHOURS</h1>
-            <p>Your night starts here.</p>
-          </header>
-
-          <div className="linie"></div>
-
-          <div className="dashboard-grid">
-            <section
-              className="dashboard-card"
-              onClick={() => setActiveView('tasks')}
-            >
-              <div className="card-header">
-                <span className="card-icon">☑</span>
-                <h2>Tasks</h2>
-              </div>
-              <h3 className="h3">{openTasks.length}</h3>
-              
-     
-        
-       
-              <p>Tasks Öffnen</p>
-            </section>
-
-            <section className="dashboard-card">
-              <div className="card-header">
-                <span className="card-icon">☰</span>
-                <h2>Projects</h2>
-              </div>
-              <h3 className="h3">02</h3>
-              <p>Aktuelle Projekte</p>
-            </section>
-
-            <section className="dashboard-card">
-              <div className="card-header">
-                <span className="card-icon">🗒</span>
-                <h2>Notes</h2>
-              </div>
-              <h3 className="h3">12</h3>
-              <p>Notizen und Ideen</p>
-            </section>
-
-            <section className="dashboard-card">
-              <div className="card-header">
-                <span className="card-icon">◎</span>
-                <h2>Goals</h2>
-              </div>
-              <h3 className="h3">03</h3>
-              <p>Digitale Ziele</p>
-            </section>
-          </div>
-        </>
+        <DashboardView
+          openTaskCount={openTasks.length}
+          onOpenTasks={() => setActiveView('tasks')}
+        />
       ) : (
-        <section className="tasks-view">
-          <h1>Tasks</h1>
-          <p>Deine Aufgaben. Dein Fokus.</p>
-
-          <div className="task-form">
-            <input
-
-              value={newTaskTitle}
-              onChange={(e) => setNewTaskTitle(e.target.value)}
-              placeholder="Neue Aufgabe…"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  addTask();
-                }
-              }}
-            />
-            <button onClick={addTask}>Hinzufügen</button>
-          </div>
-
-          <div className="task-list">
-          <h2>{openTasks.length} Aufgaben</h2>
-
-                    {openTasks.map((task: Task) => (
-            <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
-          ))}
-        </div>
-
-        {doneTasks.length > 0 && (
-          <div className="done-section">
-            <div className="done-header">
-              <h3>Erledigte Aufgaben</h3>
-              <button className="delete-finished-button" onClick={deleteDoneTasks}> Alle löschen </button>
-            </div>
-                        {doneTasks.map((task: Task) => (
-              <TaskCard key={task.id} task={task} onToggle={toggleTask} onDelete={deleteTask} />
-            ))}
-          </div>
-        )}
-
-        <button onClick={() => setActiveView('dashboard')}>
-           Zurück zum Dashboard
-        </button>
-        
-        </section>
+        <TasksView
+          openTasks={openTasks}
+          doneTasks={doneTasks}
+          onAddTask={addTask}
+          onToggleTask={toggleTask}
+          onDeleteTask={deleteTask}
+          onDeleteDone={deleteDoneTasks}
+          onBack={() => setActiveView('dashboard')}
+        />
       )}
     </main>
   )
